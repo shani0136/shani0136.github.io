@@ -179,8 +179,9 @@ export default function Skills() {
     >
       <div className="max-w-[1760px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         <AnimatedSection>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+          <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 mb-6">
             <SectionHeading
+              className="mb-0"
               eyebrow="03 · Development Toolkit"
               title="MY TECH STACK"
               subtitle="Technologies and tools I use to build digital experiences."

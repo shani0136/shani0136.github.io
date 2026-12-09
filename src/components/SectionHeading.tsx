@@ -2,11 +2,17 @@ interface SectionHeadingProps {
   eyebrow: string
   title: string
   subtitle?: string
+  className?: string
 }
 
-export default function SectionHeading({ eyebrow, title, subtitle }: SectionHeadingProps) {
+export default function SectionHeading({
+  eyebrow,
+  title,
+  subtitle,
+  className = 'mb-10 md:mb-12',
+}: SectionHeadingProps) {
   return (
-    <div className="mb-10 md:mb-12">
+    <div className={className}>
       <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-secondary)] mb-2">
         {eyebrow}
       </p>
