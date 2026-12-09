@@ -101,7 +101,7 @@ I enjoy turning practical problems into clear, accessible web experiences. My re
       <p>A team-built messaging application with authenticated individual and group conversations. I served as team leader in a three-member team.</p>
       <p><strong>Built with:</strong> React, TypeScript, Firebase</p>
       <p>
-        <a href="https://shani0136.github.io/#projects">Portfolio details</a> ·
+        <a href="https://whatsapp-clone-2025.web.app/">Live demo</a> ·
         <a href="https://github.com/Naseem2917/WhatsApp">Project repository</a>
       </p>
     </td>
