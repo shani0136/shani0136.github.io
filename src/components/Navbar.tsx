@@ -54,8 +54,15 @@ export default function Navbar({ activeSection, theme, onToggleTheme }: NavbarPr
             href="#home"
             className="inline-flex items-center gap-3 shrink-0 group"
           >
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[var(--accent-primary)] shrink-0">
-              <img src="/ss-monogram.svg" alt="" aria-hidden="true" className="w-full h-full" />
+            <span className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/25 bg-[var(--accent-primary)] text-[#FDF4EC] text-base font-sans font-extrabold shrink-0">
+              <span className="leading-none">SS</span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 8 8"
+                className="absolute top-1 right-1 w-2 h-2"
+              >
+                <path d="M4 .25 4.9 3.1 7.75 4l-2.85.9L4 7.75 3.1 4.9.25 4l2.85-.9L4 .25Z" fill="#F2B69B" />
+              </svg>
             </span>
             <div className="min-w-0 max-w-[190px] 2xl:max-w-none">
               <div className="flex items-center gap-1.5">
