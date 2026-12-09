@@ -54,8 +54,8 @@ export default function Navbar({ activeSection, theme, onToggleTheme }: NavbarPr
             href="#home"
             className="inline-flex items-center gap-3 shrink-0 group"
           >
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[var(--accent-primary)] text-white text-sm font-mono font-bold shrink-0">
-              {profile.initials}
+            <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[var(--accent-primary)] shrink-0">
+              <img src="/ss-monogram.svg" alt="" aria-hidden="true" className="w-full h-full" />
             </span>
             <div className="min-w-0 max-w-[190px] 2xl:max-w-none">
               <div className="flex items-center gap-1.5">
