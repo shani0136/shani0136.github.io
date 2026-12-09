@@ -183,7 +183,7 @@ export default function Skills() {
             <SectionHeading
               className="mb-0"
               eyebrow="03 · Development Toolkit"
-              title="MY TECH STACK"
+              title="Tech Stack & Core Competencies"
               subtitle="Technologies and tools I use to build digital experiences."
             />
 
