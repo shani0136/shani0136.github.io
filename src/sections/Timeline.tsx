@@ -269,7 +269,7 @@ export default function Timeline() {
                           aria-current={isActive ? 'step' : undefined}
                           className={`rounded-full ring-[6px] ring-[var(--bg-surface)] transition-all cursor-pointer ${
                             isActive
-                              ? 'w-4 h-4 bg-[var(--accent-secondary)] shadow-[0_0_0_4px_rgba(194,107,72,0.22)]'
+                              ? 'w-4 h-4 bg-[var(--accent-secondary)] shadow-[0_0_0_4px_rgba(244,162,97,0.28)]'
                               : isReached
                                 ? 'w-3.5 h-3.5 bg-[var(--accent-secondary)]'
                                 : 'w-3.5 h-3.5 bg-[var(--border-strong)] hover:bg-[var(--accent-secondary)]'

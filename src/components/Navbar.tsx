@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   Menu,
   X,
@@ -12,6 +13,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
+import BrandLogo from './BrandLogo'
 import { GithubIcon, LinkedinIcon } from './Icons'
 import type { Theme } from '../hooks/useTheme'
 import { profile } from '../data/profile'
@@ -33,12 +35,19 @@ export const navItems: NavItem[] = [
 
 interface NavbarProps {
   activeSection: string
+  onSelectSection: (id: string) => void
   theme: Theme
   onToggleTheme: () => void
 }
 
-export default function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
+export default function Navbar({
+  activeSection,
+  onSelectSection,
+  theme,
+  onToggleTheme,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
 
   const closeMenu = () => setMobileOpen(false)
 
@@ -52,18 +61,10 @@ export default function Navbar({ activeSection, theme, onToggleTheme }: NavbarPr
           {/* Left: Brand */}
           <a
             href="#home"
+            onClick={() => onSelectSection('home')}
             className="inline-flex items-center gap-3 shrink-0 group"
           >
-            <span className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/25 bg-[var(--accent-primary)] text-[#FDF4EC] text-base font-sans font-extrabold shrink-0">
-              <span className="leading-none">SS</span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 8 8"
-                className="absolute top-1 right-1 w-2 h-2"
-              >
-                <path d="M4 .25 4.9 3.1 7.75 4l-2.85.9L4 7.75 3.1 4.9.25 4l2.85-.9L4 .25Z" fill="#F2B69B" />
-              </svg>
-            </span>
+            <BrandLogo size="md" />
             <div className="min-w-0 max-w-[190px] min-[1700px]:max-w-none">
               <div className="flex items-center gap-1.5">
                 <span className="block truncate text-sm font-bold tracking-wider uppercase text-[var(--text-primary)] whitespace-nowrap group-hover:text-[var(--accent-secondary)] transition-colors">
@@ -89,15 +90,27 @@ export default function Navbar({ activeSection, theme, onToggleTheme }: NavbarPr
                 <a
                   key={item.id}
                   href={`#${item.id}`}
+                  onClick={() => onSelectSection(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap min-[1700px]:gap-2 min-[1700px]:px-3 min-[1700px]:text-sm ${
+                  className={`relative inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap min-[1700px]:gap-2 min-[1700px]:px-3 min-[1700px]:text-sm ${
                     isActive
-                      ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+                      ? 'text-[var(--text-primary)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <span>{item.label}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="navbar-active-pill"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 420, damping: 34 }
+                      }
+                      className="absolute inset-0 rounded-lg bg-[var(--bg-surface)] shadow-xs"
+                    />
+                  )}
+                  <Icon className="relative z-10 w-4 h-4 shrink-0" />
+                  <span className="relative z-10">{item.label}</span>
                 </a>
               )
             })}
@@ -171,7 +184,11 @@ export default function Navbar({ activeSection, theme, onToggleTheme }: NavbarPr
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  onClick={closeMenu}
+                  onClick={() => {
+                    onSelectSection(item.id)
+                    closeMenu()
+                  }}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     isActive
                       ? 'text-[var(--accent-secondary)] bg-[var(--accent-soft)]'

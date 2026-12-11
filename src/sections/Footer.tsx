@@ -1,4 +1,5 @@
 import { ArrowUp, Mail, Phone } from 'lucide-react'
+import BrandLogo from '../components/BrandLogo'
 import { GithubIcon, LinkedinIcon } from '../components/Icons'
 import { profile } from '../data/profile'
 
@@ -10,9 +11,7 @@ export default function Footer() {
       <div className="max-w-[1760px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-8 flex flex-col md:flex-row items-center justify-between gap-5">
         {/* Left: Brand + Academic Copyright */}
         <div className="flex items-center gap-3">
-          <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[var(--accent-primary)] text-white text-xs font-mono font-bold shrink-0">
-            {profile.initials}
-          </span>
+          <BrandLogo size="sm" />
           <div>
             <p className="text-xs font-bold tracking-wider uppercase text-[var(--text-primary)]">
               {profile.fullName}

@@ -122,8 +122,8 @@ export default function Hero3DScene() {
     const count = 140
     const positions = new Float32Array(count * 3)
     const colors = new Float32Array(count * 3)
-    const c1 = new THREE.Color('#c26b48')
-    const c2 = new THREE.Color('#d98a43')
+    const c1 = new THREE.Color('#F4A261')
+    const c2 = new THREE.Color('#C96B32')
 
     for (let i = 0; i < count; i++) {
       const r = 2.9 + Math.random() * 1.9

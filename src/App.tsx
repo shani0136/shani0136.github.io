@@ -14,12 +14,13 @@ const sectionIds = navItems.map((item) => item.id)
 
 export default function App() {
   const { theme, toggleTheme } = useTheme()
-  const activeSection = useActiveSection(sectionIds)
+  const { activeSection, selectSection } = useActiveSection(sectionIds)
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-clip bg-[var(--bg-page)] text-[var(--text-primary)]">
+    <div className="relative min-h-screen flex flex-col overflow-x-clip text-[var(--text-primary)]">
       <Navbar
         activeSection={activeSection}
+        onSelectSection={selectSection}
         theme={theme}
         onToggleTheme={toggleTheme}
       />

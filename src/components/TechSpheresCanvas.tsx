@@ -472,38 +472,38 @@ export default function TechSpheresCanvas() {
       ref={regionRef}
       role="region"
       aria-label="Interactive three-dimensional technology stack"
-      className="relative h-[690px] w-full scroll-mt-28 overflow-hidden rounded-3xl border border-[#e5e2d9] bg-[#f7f6f1] shadow-xl shadow-slate-900/10 sm:h-[580px] lg:h-[560px]"
+      className="relative h-[690px] w-full scroll-mt-28 overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-xl shadow-[#38271D]/10 dark:shadow-black/30 sm:h-[580px] lg:h-[560px]"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(34,211,238,0.13),transparent_40%),radial-gradient(ellipse_at_12%_12%,rgba(99,102,241,0.08),transparent_36%),linear-gradient(135deg,#faf9f4_0%,#f7f6f1_52%,#f3f5f6_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(244,162,97,0.16),transparent_48%),radial-gradient(ellipse_at_12%_12%,rgba(201,107,50,0.09),transparent_42%),linear-gradient(135deg,var(--bg-page)_0%,var(--bg-surface)_52%,var(--accent-soft)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-20 top-1/4 h-64 w-64 rounded-full bg-cyan-400/10 blur-[100px]"
+        className="pointer-events-none absolute -left-20 top-1/4 h-64 w-64 rounded-full bg-[var(--accent-primary)]/12 blur-[100px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 bottom-1/4 h-72 w-72 rounded-full bg-indigo-400/10 blur-[110px]"
+        className="pointer-events-none absolute -right-20 bottom-1/4 h-72 w-72 rounded-full bg-[var(--accent-secondary)]/10 blur-[110px]"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1] grid place-items-center overflow-hidden"
       >
-        <span className="select-none text-center text-6xl font-black tracking-[0.16em] text-slate-900/[0.035] sm:text-8xl lg:text-9xl">
+        <span className="select-none text-center text-6xl font-black tracking-[0.16em] text-[var(--text-primary)]/[0.04] sm:text-8xl lg:text-9xl">
           TECH STACK
         </span>
       </div>
 
-      <div className="absolute left-4 top-4 z-20 flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-600 shadow-sm backdrop-blur-md sm:left-6 sm:top-5">
-        <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.9)]" />
+      <div className="absolute left-4 top-4 z-20 flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-secondary)] shadow-sm backdrop-blur-md sm:left-6 sm:top-5">
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] shadow-[0_0_10px_rgba(244,162,97,0.85)]" />
         19 technologies · interactive 3D
       </div>
 
       <button
         type="button"
         onClick={handleReset}
-        className="absolute right-4 top-4 z-20 inline-flex min-h-10 scroll-mt-28 items-center gap-2 rounded-full border border-slate-200 bg-white/95 px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-md shadow-slate-900/5 backdrop-blur-md transition-colors hover:border-cyan-400 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-600 sm:right-6 sm:top-5"
+        className="absolute right-4 top-4 z-20 inline-flex min-h-10 scroll-mt-28 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] shadow-md shadow-[#38271D]/5 backdrop-blur-md transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-secondary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-secondary)] sm:right-6 sm:top-5"
       >
         <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
         Reset Gravity
@@ -520,9 +520,9 @@ export default function TechSpheresCanvas() {
       >
         <ambientLight intensity={1.2} />
         <directionalLight position={[-6, 8, 8]} intensity={2.1} />
-        <pointLight position={[-6, 2, 4]} color="#67e8f9" intensity={24} distance={18} />
-        <pointLight position={[6, -2, 2]} color="#818cf8" intensity={18} distance={18} />
-        <pointLight position={[0, 7, -3]} color="#ffffff" intensity={12} distance={16} />
+        <pointLight position={[-6, 2, 4]} color="#F4A261" intensity={22} distance={18} />
+        <pointLight position={[6, -2, 2]} color="#E28F52" intensity={16} distance={18} />
+        <pointLight position={[0, 7, -3]} color="#FFF5EB" intensity={12} distance={16} />
         <Physics gravity={[0, -0.035, 0]} timeStep={1 / 60} interpolate>
           <SphereField
             actionsRef={actionsRef}
@@ -532,8 +532,8 @@ export default function TechSpheresCanvas() {
       </Canvas>
 
       <div className="pointer-events-none absolute bottom-4 left-1/2 z-20 -translate-x-1/2 sm:bottom-5">
-        <div className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-200 bg-white/90 px-3.5 py-2 text-[10px] text-slate-600 shadow-md shadow-slate-900/5 backdrop-blur-md sm:text-xs">
-          <Hand className="h-3.5 w-3.5 shrink-0 text-cyan-600" aria-hidden="true" />
+        <div className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 px-3.5 py-2 text-[10px] text-[var(--text-secondary)] shadow-md shadow-[#38271D]/5 backdrop-blur-md sm:text-xs">
+          <Hand className="h-3.5 w-3.5 shrink-0 text-[var(--accent-secondary)]" aria-hidden="true" />
           Move cursor to push the cluster · drag to grab · click to scatter
         </div>
       </div>

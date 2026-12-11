@@ -34,7 +34,7 @@ const statusMeta: Record<SkillStatus, { badge: string; dot: string; short: strin
   },
   'Academic Knowledge': {
     badge:
-      'bg-[var(--accent-soft)] text-[var(--accent-primary)] border-[var(--border-subtle)]',
+      'bg-[var(--accent-soft)] text-[var(--accent-secondary)] border-[var(--border-subtle)]',
     dot: 'bg-[var(--accent-secondary)]',
     short: 'Academic',
   },
