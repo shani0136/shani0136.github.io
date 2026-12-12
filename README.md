@@ -93,15 +93,15 @@ I enjoy turning practical problems into clear, accessible web experiences. My re
   </tr>
   <tr>
     <td colspan="2" valign="top">
-      <h3>WhatsApp Clone</h3>
-      <p><strong>Real-Time Messaging Web Application · College Hackathon Team Project</strong></p>
-      <a href="https://whatsapp-clone-2025.web.app/">
-        <img src="./public/projects/whatsapp-clone.png" alt="WhatsApp Clone application preview" width="100%">
+      <h3>VibeHack Chat (WhatsApp Clone)</h3>
+      <p><strong>Built as a team project for the Vibe Hackathon</strong></p>
+      <a href="https://vibehack-chat.pages.dev/">
+        <img src="./public/projects/whatsapp-clone.png" alt="VibeHack Chat (WhatsApp Clone) application preview" width="100%">
       </a>
-      <p>A team-built messaging application with authenticated individual and group conversations. I served as team leader in a three-member team.</p>
-      <p><strong>Built with:</strong> React, TypeScript, Firebase</p>
+      <p>A real-time 1-on-1 and group messaging web application featuring a modern blue UI theme, message reactions, file sharing, scheduled messages, and AI-powered tools (multi-tone message rewrite, conversation summaries, smart replies, and a group trip planner).</p>
+      <p><strong>Built with:</strong> React, TypeScript, Tailwind CSS, Firebase (Auth, Firestore, Storage), Cloudflare Pages, Cloudflare Workers, Google Gemini AI</p>
       <p>
-        <a href="https://whatsapp-clone-2025.web.app/">Live demo</a> ·
+        <a href="https://vibehack-chat.pages.dev/">Live demo</a> ·
         <a href="https://github.com/Naseem2917/WhatsApp">Project repository</a>
       </p>
     </td>

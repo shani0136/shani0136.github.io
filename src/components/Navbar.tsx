@@ -81,8 +81,8 @@ export default function Navbar({
             </div>
           </a>
 
-          {/* Center: Pill nav group (shown when the full header fits) */}
-          <div className="hidden min-[1440px]:flex items-center gap-0.5 p-1 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] min-[1700px]:gap-1 min-[1700px]:p-1.5">
+          {/* Center: Pill nav group (shown on laptop/desktop lg+) */}
+          <div className="hidden lg:flex items-center gap-0.5 p-1 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] min-[1700px]:gap-1 min-[1700px]:p-1.5">
             {navItems.map((item) => {
               const Icon = item.icon
               const isActive = activeSection === item.id
@@ -117,7 +117,7 @@ export default function Navbar({
           </div>
 
           {/* Right: Social icons, Theme toggle, Resume CTA */}
-          <div className="hidden min-[1440px]:flex items-center gap-1.5 shrink-0 min-[1700px]:gap-2">
+          <div className="hidden lg:flex items-center gap-1.5 shrink-0 min-[1700px]:gap-2">
             <div className="flex items-center gap-0.5 pr-0 min-[1700px]:gap-1 min-[1700px]:pr-1">
               <a
                 href={profile.github}
@@ -159,8 +159,8 @@ export default function Navbar({
             </a>
           </div>
 
-          {/* Compact menu controls (shown until the full header fits) */}
-          <div className="flex min-[1440px]:hidden items-center gap-2">
+          {/* Compact menu controls (shown on mobile/tablet < lg) */}
+          <div className="flex lg:hidden items-center gap-2">
             <ThemeToggle theme={theme} onToggle={onToggleTheme} />
             <button
               type="button"
@@ -176,7 +176,7 @@ export default function Navbar({
 
         {/* Mobile & Tablet drawer */}
         {mobileOpen && (
-          <div className="mt-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-md p-3 space-y-1 min-[1440px]:hidden">
+          <div className="mt-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-md p-3 space-y-1 lg:hidden">
             {navItems.map((item) => {
               const Icon = item.icon
               const isActive = activeSection === item.id

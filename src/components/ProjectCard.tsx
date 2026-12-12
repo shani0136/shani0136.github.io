@@ -50,21 +50,9 @@ export default function ProjectCard({ project, onViewDetails }: ProjectCardProps
 
       {/* Content */}
       <div className="flex flex-col flex-1 p-6">
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-[var(--accent-soft)] text-[var(--accent-secondary)]">
-            {project.type}
-          </span>
-        </div>
-
         <h3 className="text-lg font-bold text-[var(--text-primary)] tracking-tight">
           {project.title}
         </h3>
-
-        {project.role && (
-          <p className="mt-1 text-xs font-medium text-[var(--accent-primary)]">
-            Role: {project.role}
-          </p>
-        )}
 
         <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed flex-1">
           {project.description}

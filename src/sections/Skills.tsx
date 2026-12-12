@@ -3,6 +3,7 @@ import {
   Globe,
   Server,
   Database,
+  Cpu,
   Wrench,
   type LucideIcon,
 } from 'lucide-react'
@@ -21,6 +22,7 @@ interface SkillChip {
 interface CompactSkillCard {
   id: string
   title: string
+  description: string
   icon: LucideIcon
   items: SkillChip[]
 }
@@ -50,6 +52,7 @@ const compactCards: CompactSkillCard[] = [
   {
     id: 'frontend',
     title: 'Frontend Development',
+    description: 'Building responsive, accessible interfaces with modern component architectures and type safety.',
     icon: Globe,
     items: [
       { name: 'HTML5', status: 'Project Experience' },
@@ -59,11 +62,13 @@ const compactCards: CompactSkillCard[] = [
       { name: 'TypeScript', status: 'Project Experience' },
       { name: 'Tailwind CSS', status: 'Project Experience' },
       { name: 'Vite', status: 'Project Experience' },
+      { name: 'Recharts', status: 'Project Experience' },
     ],
   },
   {
     id: 'backend-programming',
     title: 'Backend & Programming',
+    description: 'Core programming languages and server-side fundamentals for application logic and APIs.',
     icon: Server,
     items: [
       { name: 'Node.js', status: 'Currently Learning' },
@@ -78,24 +83,25 @@ const compactCards: CompactSkillCard[] = [
   },
   {
     id: 'database-cloud-ai',
-    title: 'Database, Cloud & AI',
+    title: 'Databases, Cloud & AI',
+    description: 'Real-time data persistence, edge deployment, and generative AI integration in production.',
     icon: Database,
     items: [
       { name: 'Firebase Firestore', status: 'Project Experience' },
       { name: 'Firebase Authentication', status: 'Project Experience' },
       { name: 'Cloudflare Workers', status: 'Project Experience' },
-      { name: 'Cloud Deployment', status: 'Project Experience' },
+      { name: 'Cloudflare Pages', status: 'Project Experience' },
       { name: 'Google Gemini API', status: 'Project Experience' },
       { name: 'Generative AI Tools', status: 'Project Experience' },
-      { name: 'AI Integration', status: 'Project Experience' },
       { name: 'MySQL', status: 'Academic Knowledge' },
-      { name: 'DBMS & SQL', status: 'Academic Knowledge' },
+      { name: 'SQL', status: 'Academic Knowledge' },
     ],
   },
   {
-    id: 'cs-tools',
-    title: 'Core CS & Developer Tools',
-    icon: Wrench,
+    id: 'cs-foundations',
+    title: 'Computer Science Foundations',
+    description: 'University of Mumbai B.Sc. IT coursework grounding system design and problem-solving.',
+    icon: Cpu,
     items: [
       { name: 'Data Structures & Algorithms', status: 'Academic Knowledge' },
       { name: 'Computer Networks', status: 'Academic Knowledge' },
@@ -103,6 +109,14 @@ const compactCards: CompactSkillCard[] = [
       { name: 'Database Management Systems', status: 'Academic Knowledge' },
       { name: 'Object-Oriented Programming', status: 'Academic Knowledge' },
       { name: 'Software Engineering', status: 'Academic Knowledge' },
+    ],
+  },
+  {
+    id: 'developer-tools',
+    title: 'Developer Tools',
+    description: 'Version control, editors, API testing, and cloud deployment tooling for daily workflows.',
+    icon: Wrench,
+    items: [
       { name: 'Git', status: 'Project Experience' },
       { name: 'GitHub', status: 'Project Experience' },
       { name: 'VS Code', status: 'Project Experience' },
@@ -226,20 +240,30 @@ export default function Skills() {
           </div>
         </AnimatedSection>
 
-        {/* 4 Compact Cards (2-col Desktop, 1-col Mobile) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {/* 5 Skill Category Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {compactCards.map((card, index) => {
             const Icon = card.icon
+            const isLastWide = index === compactCards.length - 1
             return (
-              <AnimatedSection key={card.id} delay={index * 0.04} className="h-full">
-                <article className="h-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-xs hover:border-[var(--border-strong)] transition-colors">
-                  <div className="flex items-center gap-3 mb-4 pb-3 border-b border-[var(--border-subtle)]">
-                    <div className="w-9 h-9 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-secondary)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+              <AnimatedSection
+                key={card.id}
+                delay={index * 0.04}
+                className={`h-full ${isLastWide ? 'md:col-span-2 lg:col-span-1' : ''}`}
+              >
+                <article className="h-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-xs hover:border-[var(--border-strong)] transition-colors flex flex-col">
+                  <div className="flex items-start gap-3 mb-4 pb-3 border-b border-[var(--border-subtle)]">
+                    <div className="w-9 h-9 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-secondary)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0 mt-0.5">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <h3 className="text-base sm:text-lg font-bold tracking-tight text-[var(--text-primary)]">
-                      {card.title}
-                    </h3>
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold tracking-tight text-[var(--text-primary)]">
+                        {card.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-[var(--text-muted)] leading-relaxed">
+                        {card.description}
+                      </p>
+                    </div>
                   </div>
 
                   <div className="flex flex-wrap gap-2">

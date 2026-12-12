@@ -22,6 +22,6 @@ export const profile = {
   aboutParagraphs: [
     "I am a third-year Bachelor of Science in Information Technology (B.Sc. IT) student at Gokhale Education Society's Shri Bhausaheb Vartak College, affiliated with the University of Mumbai, currently in Semester VI with an expected graduation in 2027.",
     'My academic journey has given me a solid foundation in programming fundamentals and a growing focus on Full-Stack Web Development—designing responsive frontends, integrating backend APIs, and working with cloud databases.',
-    'Through personal initiatives like ServiceFinder and collaborative team projects including Smart Complaint Box and WhatsApp Clone, I have gained hands-on exposure to React, TypeScript, Firebase, Cloudflare Workers, and the Google Gemini API. I am eager to apply these skills in IT internships and real-world software engineering roles.',
+    'Through initiatives like ServiceFinder, Smart Complaint Box, and VibeHack Chat, I have gained hands-on exposure to React, TypeScript, Firebase, Cloudflare Workers, and the Google Gemini API. I am eager to apply these skills in IT internships and real-world software engineering roles.',
   ],
 } as const

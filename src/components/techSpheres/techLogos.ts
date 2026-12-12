@@ -7,6 +7,7 @@ import expressSvg from 'simple-icons/icons/express.svg?raw'
 import firebaseSvg from 'simple-icons/icons/firebase.svg?raw'
 import gitSvg from 'simple-icons/icons/git.svg?raw'
 import githubSvg from 'simple-icons/icons/github.svg?raw'
+import geminiSvg from 'simple-icons/icons/googlegemini.svg?raw'
 import htmlSvg from 'simple-icons/icons/html5.svg?raw'
 import javascriptSvg from 'simple-icons/icons/javascript.svg?raw'
 import nodeSvg from 'simple-icons/icons/nodedotjs.svg?raw'
@@ -40,7 +41,7 @@ export const TECH_BALLS: TechBallDef[] = [
   { id: 'c', label: 'C', svg: cSvg, color: '#A8B9CC' },
   { id: 'cpp', label: 'C++', svg: cppSvg, color: '#00599C' },
   { id: 'firebase', label: 'Firebase', svg: firebaseSvg, color: '#FFCA28' },
-  { id: 'firestore', label: 'Cloud Firestore', svg: firebaseSvg, color: '#FFCA28' },
+  { id: 'gemini', label: 'Google Gemini', svg: geminiSvg, color: '#4F46E5' },
   { id: 'cloudflare', label: 'Cloudflare', svg: cloudflareSvg, color: '#F38020' },
   { id: 'git', label: 'Git', svg: gitSvg, color: '#F05032' },
   { id: 'github', label: 'GitHub', svg: githubSvg, color: '#181717' },

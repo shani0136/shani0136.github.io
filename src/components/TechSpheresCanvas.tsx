@@ -424,16 +424,16 @@ function SphereField({
 
 function WebGLFallback() {
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-4 px-5 text-center text-slate-800">
+    <div className="flex h-full flex-col items-center justify-center gap-4 px-5 text-center text-[var(--text-primary)]">
       <p className="font-semibold">3D rendering is unavailable in this browser.</p>
-      <p className="max-w-xl text-sm leading-relaxed text-slate-600">
+      <p className="max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
         The technology stack is still available here:
       </p>
       <ul className="flex max-w-3xl flex-wrap justify-center gap-2">
         {TECH_BALLS.map((tech) => (
           <li
             key={tech.id}
-            className="rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-xs text-slate-700"
+            className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-mono text-[var(--text-secondary)]"
           >
             {tech.label}
           </li>
